@@ -57,7 +57,7 @@ public class StatsClient {
         return URI.create("http://" + instance.getHost() + ":" + instance.getPort() + path);
     }
 
-    public ResponseEntity<Object> saveHit(EndpointHitDto hitDto) {
+    public ResponseEntity<Object> save(EndpointHitDto hitDto) {
         URI uri = makeUri("/hit");
         return RestClient.create()
                 .post()
@@ -67,7 +67,7 @@ public class StatsClient {
                 .toEntity(Object.class);
     }
 
-    public ResponseEntity<Object> getStats(LocalDateTime start,
+    public ResponseEntity<Object> get(LocalDateTime start,
                                            LocalDateTime end,
                                            List<String> uris,
                                            Boolean unique) {
