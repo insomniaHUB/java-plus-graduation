@@ -1,16 +1,17 @@
 spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5433/stats
-    username: dbuser
-    password: 12345
+  application:
+    name: stats-server
+  config:
+    import: "optional:configserver:"
+  cloud:
+    config:
+      discovery:
+        enabled: true
+        service-id: config-server
 
-  sql:
-    init:
-      mode: always
-
-  jpa:
-    hibernate:
-      ddl-auto: none
-
-server:
-  port: 9090
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    instance-id: "${spring.application.name}:${random.value}"
