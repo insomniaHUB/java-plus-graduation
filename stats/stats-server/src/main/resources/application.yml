@@ -2,12 +2,13 @@ spring:
   application:
     name: stats-server
   config:
-    import: "optional:configserver:"
+    import: "configserver:"
   cloud:
     config:
       discovery:
         enabled: true
         service-id: config-server
+      fail-fast: true
 
 eureka:
   client:
