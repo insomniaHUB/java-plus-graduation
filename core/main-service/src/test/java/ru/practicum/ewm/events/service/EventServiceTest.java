@@ -11,7 +11,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import ru.practicum.ewm.categories.mapper.CategoryMapper;
 import ru.practicum.ewm.categories.model.Category;
 import ru.practicum.ewm.categories.repository.CategoryRepository;
-import ru.practicum.ewm.events.dto.*;
 import ru.practicum.ewm.events.mapper.EventMapper;
 import ru.practicum.ewm.events.metrics.EventMetrics;
 import ru.practicum.ewm.events.metrics.EventMetricsService;

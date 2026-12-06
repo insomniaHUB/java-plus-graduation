@@ -9,6 +9,6 @@ public final class EndpointHitMapper {
     }
 
     public static EndpointHit toEntity(EndpointHitDto dto) {
-        return new EndpointHit(dto.app(), dto.uri(), dto.ip(), dto.timestamp());
+        return new EndpointHit(dto.getApp(), dto.getUri(), dto.getIp(), dto.getTimestamp());
     }
 }
