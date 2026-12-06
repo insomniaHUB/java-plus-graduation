@@ -5,9 +5,9 @@ spring:
   application:
     name: comments-service
   datasource:
-    url: ${{SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ewm_comments}}
-    username: ${{SPRING_DATASOURCE_USERNAME:postgres}}
-    password: ${{SPRING_DATASOURCE_PASSWORD:postgres}}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ewm_comments}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -29,7 +29,7 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: ${{EUREKA_URL:http://localhost:8761/eureka/}}
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true
-    instance-id: "${{spring.application.name}}:${{random.value}}"
+    instance-id: "${spring.application.name}:${random.value}"

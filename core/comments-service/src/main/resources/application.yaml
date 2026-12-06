@@ -3,21 +3,24 @@ server:
 
 spring:
   application:
-    name: comment-service
+    name: comments-service
   config:
-    import: "optional:configserver:"
+    import: "configserver:"
   cloud:
     config:
       discovery:
         enabled: true
         service-id: config-server
-  sql:
-    init:
-      mode: always
+      fail-fast: true
+      retry:
+        useRandomPolicy: true
+        max-interval: 6000
+        max-attempts: 10
+
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true
     instance-id: "${spring.application.name}:${random.value}"

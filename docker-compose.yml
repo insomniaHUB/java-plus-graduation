@@ -1,30 +1,153 @@
 services:
+  users-db:
+    image: postgres:16.1
+    container_name: ewm-users-db
+    ports:
+      - "6503:5432"
+    environment:
+      POSTGRES_DB: ewm_users
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - users-data:/var/lib/postgresql/data
+      - ./core/users-service/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ewm_users"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  categories-db:
+    image: postgres:16.1
+    container_name: ewm-categories-db
+    ports:
+      - "6504:5432"
+    environment:
+      POSTGRES_DB: ewm_categories
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - categories-data:/var/lib/postgresql/data
+      - ./core/category-service/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ewm_categories"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  events-db:
+    image: postgres:16.1
+    container_name: ewm-events-db
+    ports:
+      - "6505:5432"
+    environment:
+      POSTGRES_DB: ewm_events
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - events-data:/var/lib/postgresql/data
+      - ./core/events-service/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ewm_events"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  requests-db:
+    image: postgres:16.1
+    container_name: ewm-requests-db
+    ports:
+      - "6506:5432"
+    environment:
+      POSTGRES_DB: ewm_requests
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - requests-data:/var/lib/postgresql/data
+      - ./core/request-service/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ewm_requests"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  compilations-db:
+    image: postgres:16.1
+    container_name: ewm-compilations-db
+    ports:
+      - "6507:5432"
+    environment:
+      POSTGRES_DB: ewm_compilations
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - compilations-data:/var/lib/postgresql/data
+      - ./core/compilations-service/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ewm_compilations"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  comments-db:
+    image: postgres:16.1
+    container_name: ewm-comments-db
+    ports:
+      - "6509:5432"
+    environment:
+      POSTGRES_DB: ewm_comments
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - comments-data:/var/lib/postgresql/data
+      - ./core/comments-service/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ewm_comments"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
   stats-db:
     image: postgres:16.1
-    container_name: stats-db
+    container_name: ewm-stats-db
     ports:
       - "6501:5432"
     environment:
-      - POSTGRES_PASSWORD=12345
-      - POSTGRES_USER=dbuser
-      - POSTGRES_DB=stats
+      POSTGRES_DB: stats
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - stats-data:/var/lib/postgresql/data
+      - ./stats/stats-server/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "dbuser", "-d", "stats"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d stats"]
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - app-network
 
-  ewm-db:
-    image: postgres:16.1
-    container_name: ewm-db
-    ports:
-      - "6502:5432"
-    environment:
-      - POSTGRES_PASSWORD=12345
-      - POSTGRES_USER=dbuser
-      - POSTGRES_DB=ewm
-    healthcheck:
-      test: [ "CMD", "pg_isready", "-U", "dbuser", "-d", "ewm" ]
-      interval: 5s
-      timeout: 5s
-      retries: 10
+volumes:
+  users-data:
+  categories-data:
+  events-data:
+  requests-data:
+  compilations-data:
+  comments-data:
+  stats-data:
+
+networks:
+  app-network:
+    driver: bridge
