@@ -12,10 +12,6 @@
     <artifactId>core</artifactId>
     <packaging>pom</packaging>
 
-    <modules>
-        <module>main-service</module>
-    </modules>
-
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -25,6 +21,21 @@
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-commons</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
+        </dependency>
+
     </dependencies>
+
+    <modules>
+        <module>category-service</module>
+        <module>comments-service</module>
+        <module>events-service</module>
+        <module>compilations-service</module>
+        <module>users-service</module>
+        <module>common-lib</module>
+        <module>request-service</module>
+    </modules>
 
 </project>
