@@ -84,13 +84,6 @@
 		<module>stats</module>
 		<module>core</module>
 		<module>infra</module>
-        <module>core/category-service</module>
-        <module>core/comments-service</module>
-		<module>core/common-lib</module>
-		<module>core/compilations-service</module>
-		<module>core/events-service</module>
-		<module>core/request-service</module>
-		<module>core/users-service</module>
 	</modules>
 
 	<properties>
