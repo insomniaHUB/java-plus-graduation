@@ -61,7 +61,7 @@ class HitControllerTest {
     @Test
     void ignoresClientId() throws Exception {
         ObjectNode request = validHit().put("id", 123L);
-        assertThat(objectMapper.treeToValue(request, EndpointHitDto.class).id()).isNull();
+        assertThat(objectMapper.treeToValue(request, EndpointHitDto.class).getId()).isNull();
 
         mockMvc.perform(post("/hit").contentType(MediaType.APPLICATION_JSON).content(request.toString()))
                 .andExpect(status().isCreated());
