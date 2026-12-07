@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS events (
     annotation VARCHAR(2000) NOT NULL,
     description VARCHAR(7000) NOT NULL,
     title VARCHAR(120) NOT NULL,
-    category_id BIGINT NOT NULL,,
+    category_id BIGINT NOT NULL,
     initiator_id BIGINT NOT NULL,
     event_date TIMESTAMP WITHOUT TIME ZONE NOT NULL,
     created_on TIMESTAMP WITHOUT TIME ZONE NOT NULL,
