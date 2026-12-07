@@ -1,6 +1,14 @@
 server:
   port: 8761
 
+spring:
+  application:
+    name: discovery-server
+
+  cloud:
+    config:
+      enabled: false
+
 eureka:
   instance:
     hostname: localhost
@@ -9,3 +17,7 @@ eureka:
     fetchRegistry: false
     serviceUrl:
       defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    waitTimeInMsWhenSyncEmpty: 0
+    response-cache-update-interval-ms: 1000
+    use-read-only-response-cache: false

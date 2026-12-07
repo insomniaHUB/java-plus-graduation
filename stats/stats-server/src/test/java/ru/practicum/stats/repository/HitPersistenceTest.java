@@ -58,12 +58,12 @@ class HitPersistenceTest {
                         rs.getString("uri"), rs.getString("ip"),
                         rs.getObject("timestamp", LocalDateTime.class)), "post-hit-test");
         assertThat(rows).hasSize(2);
-        assertThat(rows).extracting(EndpointHitDto::id).doesNotHaveDuplicates().allMatch(id -> id > 0);
+        assertThat(rows).extracting(EndpointHitDto::getId).doesNotHaveDuplicates().allMatch(id -> id > 0);
         assertThat(rows).allSatisfy(hit -> {
-            assertThat(hit.app()).isEqualTo("post-hit-test");
-            assertThat(hit.uri()).isEqualTo("/hit-test/events/1");
-            assertThat(hit.ip()).isEqualTo("192.163.0.1");
-            assertThat(hit.timestamp()).isEqualTo(LocalDateTime.of(2022, 9, 6, 11, 0, 23));
+            assertThat(hit.getApp()).isEqualTo("post-hit-test");
+            assertThat(hit.getUri()).isEqualTo("/hit-test/events/1");
+            assertThat(hit.getIp()).isEqualTo("192.163.0.1");
+            assertThat(hit.getTimestamp()).isEqualTo(LocalDateTime.of(2022, 9, 6, 11, 0, 23));
         });
 
         mockMvc.perform(get("/stats").param("start", "2022-09-06 11:00:23")
