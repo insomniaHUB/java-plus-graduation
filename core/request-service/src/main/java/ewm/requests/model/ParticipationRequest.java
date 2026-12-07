@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "participation_requests")
+@Table(name = "requests")
 @AllArgsConstructor
 @NoArgsConstructor
 public class ParticipationRequest {
