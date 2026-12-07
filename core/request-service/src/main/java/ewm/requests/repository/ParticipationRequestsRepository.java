@@ -14,7 +14,7 @@ public interface ParticipationRequestsRepository
         extends JpaRepository<ParticipationRequest, Long> {
 
     @Query("""
-        select new ewm.participationRequest.dto.EventRequestsCountDto(
+        select new ewm.requests.dto.EventRequestsCountDto(
             r.eventId,
             count(r.id)
         )
