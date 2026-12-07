@@ -28,7 +28,7 @@ public class PublicCommentService {
         if (eventClient.getEventById(eventId) == null) {
             throw new NotFoundException("Опубликованное событие не найдено");
         }
-        return commentRepository.findByEventIdOrderByCreatedDescIdDesc(eventId, new OffsetPageRequest(from, size))
+        return commentRepository.findByEventIdOrderByCreatedOnDescIdDesc(eventId, new OffsetPageRequest(from, size))
                 .stream()
                 .map(commentMapper::toCommentDto)
                 .toList();
